@@ -9,12 +9,21 @@
 <body>
   <div class="wrap">
     <h1>📸 Jejak Kenangan</h1>
-    <p class="sub">Foto dari tempat-tempat yang pernah aku datengin.</p>
+    <p class="sub">Foto dan video dari tempat-tempat yang pernah aku datengin.</p>
 
     <!-- FORM UPLOAD -->
     <div class="box">
-      <label>Tempat</label>
-      <input type="text" id="place" placeholder="mis. Bromo, Jogja">
+      <div class="row">
+        <div>
+          <label>Kategori / Daerah</label>
+          <input type="text" id="cat" list="catlist" placeholder="mis. Lumajang">
+          <datalist id="catlist"></datalist>
+        </div>
+        <div>
+          <label>Nama tempat</label>
+          <input type="text" id="place" placeholder="mis. Bromo, Tumpak Sewu">
+        </div>
+      </div>
 
       <label>Tanggal</label>
       <input type="date" id="date">
@@ -22,17 +31,19 @@
       <label>Catatan (opsional)</label>
       <input type="text" id="caption" placeholder="mis. Sunrise di Penanjakan">
 
-      <label>Foto (boleh pilih banyak)</label>
-      <input type="file" id="file" accept="image/*" multiple>
+      <label>Foto / Video (boleh pilih banyak)</label>
+      <input type="file" id="file" accept="image/*,video/*" multiple>
 
       <button id="save">Simpan kenangan</button>
     </div>
 
-    <!-- FILTER PER TEMPAT -->
+    <!-- FILTER -->
     <div class="chips" id="chips"></div>
+    <div class="chips sub" id="subchips"></div>
 
     <!-- GALERI -->
     <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Belum ada kenangan. Upload yang pertama dulu yuk!</p>
   </div>
 
   <script src="script.js"></script>
